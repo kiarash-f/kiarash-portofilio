@@ -1,0 +1,73 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lobster+Two:ital,wght@0,400;0,700;1,400;1,700&family=Winky+Sans:ital,wght@0,300..900;1,300..900&display=swap");
+
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-winky: "Winky Sans";
+  --font-inter: "Inter";
+  --font-lobster: "Lobster Two";
+  --color-indigo-dye: #00416a;
+  --color-black-russian: #0d0b1c;
+  --color-rich-black: #030211;
+  --color-blue-munsell: #0093af;
+  --color-green-blue: #1164b4;
+  --color-black-currant: #070d1b;
+  --color-eerie-black: #101624;
+  --color-dark-grayish-blue: #3f4551;
+  --color-platinum: #e5e4e2;
+  --color-silver: #c0c0c0;
+  --color-ash-gray: #b2beb5;
+  --color-cadet-gray: #91a3b0;
+  --color-persian-green: #679d6f;
+  --color-myrtle-green: #243727;
+  --color-caribbean-current: #006d6f;
+  --color-alabaster-white: #f1f3ff;
+  --color-timber-wolf: #dbd7d2;
+  --color-ghost-white: #f8f8ff;
+}
+
+@layer components {
+  .contact-link {
+    @apply relative flex items-center justify-center px-3.5 h-12 rounded-full bg-platinum dark:bg-black-currant border border-rich-black/50 dark:border-dark-grayish-blue text-rich-black/80 dark:text-neutral-200/75 transition-all duration-300 ease-in-out hover:pr-20 hover:justify-baseline cursor-pointer;
+  }
+
+  .contact-homePage-link {
+    @apply absolute -left-[85px] flex items-center justify-end px-3.5 mx-auto w-12 h-12 rounded-full bg-platinum dark:bg-black-currant border border-rich-black/50 dark:border-dark-grayish-blue text-rich-black/80 dark:text-neutral-200/75 transition-all duration-300 ease-in-out hover:w-32 hover:-translate-x-[80px];
+  }
+
+  .btn {
+    @apply cursor-pointer lg:py-3.5 lg:px-7 py-3 px-0.5 min-[500px]:px-2 flex items-center justify-center transition-colors ease-in-out duration-300 -bg-linear-300 from-20% dark:from-indigo-dye dark:to-green-blue to-persian-green from-myrtle-green to-100% rounded-lg font-semibold hover:from-persian-green dark:hover:from-green-blue dark:hover:to-indigo-dye hover:to-myrtle-green hover:from-0% hover:to-50% text-neutral-200;
+  }
+
+  .textStroke {
+    @apply bg-gradient-to-r from-caribbean-current to-persian-green from-20% to-100% dark:from-indigo-dye dark:to-blue-munsell text-transparent;
+  }
+}
+
+.custom-cursor {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff;
+  /* background-color: #0221a7; custom color */
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s ease-out;
+  z-index: 9999;
+  mix-blend-mode: difference;
+}
+
+.text-stroke {
+  -webkit-text-stroke-width: 2px;
+  -webkit-text-stroke-color: linear-gradient(
+    90deg,
+    var(--color-silver) 50%,
+    var(--color-eerie-black) 100%
+  );
+  -webkit-text-fill-color: transparent;
+}
+
+/* The distance between Home and About section must be shorter! */
+/* The distance between Services and Portfolio section must be shorter! */
